@@ -2,10 +2,107 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Teste de deploy da UXDriven com GitHub e Vercel.">
-<title>UXDriven | Deploy de teste</title>
-<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071a1b;color:#f8f8ff;font-family:Inter,system-ui,sans-serif;padding:24px}main{max-width:740px;padding:clamp(32px,7vw,72px);border:1px solid #ffffff25;border-radius:28px;background:linear-gradient(140deg,#123e40,#0c151b);box-shadow:0 24px 80px #0007}.brand{font-size:17px;font-weight:800;letter-spacing:.13em;color:#65e7d2}h1{font-size:clamp(38px,7vw,70px);letter-spacing:-.055em;line-height:1.08;margin:35px 0 20px}h1 span{color:#65e7d2}p{color:#c8c7d4;font-size:18px;line-height:1.7}.status{display:inline-block;margin-top:22px;padding:12px 18px;border-radius:30px;background:#45d9a51b;color:#8bf0c9;border:1px solid #45d9a555;font-size:14px;font-weight:700}footer{margin-top:56px;color:#9c9aa9;font-size:13px}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Conheça a Ap05 Imobiliária e explore casas, apartamentos e terrenos para comprar ou alugar em Caruaru.">
+<meta name="theme-color" content="#101e2e">
+<title>Ap05 Imobiliária | Imóveis em Caruaru</title>
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<script src="catalog.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script>
 </head>
-<body><main><div class="brand">UXDRIVEN</div><h1>UXDriven <span>deploy automático ativo.</span></h1><p>Segunda versão de teste: esta atualização foi enviada diretamente pelo ChatGPT ao GitHub para validar a publicação automática na Vercel.</p><div class="status">● VERSÃO 2 · TESTE DE AUTODEPLOY</div><footer>UXDriven · GitHub → Vercel · Teste de atualização automática</footer></main></body>
+<body>
+<div class="reading-progress" aria-hidden="true"></div>
+<a class="skip" href="#imoveis">Ir para os imóveis</a>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Ap05 Imobiliária, início"><img src="assets/logo.png" alt="" width="48" height="48"><span><strong>Ap05</strong><small>IMOBILIÁRIA</small></span></a>
+    <nav aria-label="Navegação principal"><a href="#imoveis">Imóveis</a><a href="#sobre">A imobiliária</a><a href="#contato">Contato</a></nav>
+    <a class="button outline quick-contact" href="https://wa.me/5581996571166" target="_blank" rel="noopener">Fale com a Ap05</a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-media" aria-hidden="true">
+      <img class="hero-img" src="assets/imovel-433-1.webp" alt="" fetchpriority="high">
+      <div class="hero-grid"></div><div class="hero-beam"></div>
+      <div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="wrap hero-content">
+      <p class="eyebrow"><span></span> CARUARU, PERNAMBUCO</p>
+      <h1 id="hero-title"><span class="title-line"><span>Seu próximo</span></span><span class="title-line"><span>endereço é <em>aqui.</em></span></span></h1>
+      <p class="hero-copy">Encontre imóveis para comprar ou alugar em Caruaru com a orientação de quem conhece a cidade.</p>
+      <a class="button mint" href="#imoveis">Explorar imóveis</a>
+    </div>
+    <span class="hero-credit"><span aria-hidden="true"></span>Terras Alpha · Caruaru</span>
+  </section>
+  <section class="wrap catalog" id="imoveis" aria-labelledby="catalog-title">
+    <form id="filters" class="filters">
+      <fieldset><legend>O que você busca?</legend><div class="switch"><label><input type="radio" name="mode" value="comprar" checked><span>Comprar</span></label><label><input type="radio" name="mode" value="alugar"><span>Alugar</span></label></div></fieldset>
+      <label class="field">Tipo de imóvel<select name="type"><option value="">Todos os tipos</option></select></label>
+      <label class="field">Bairro<select name="neighborhood"><option value="">Todos os bairros</option></select></label>
+      <button class="button dark" type="submit">Buscar imóveis</button>
+    </form>
+    <div class="section-head">
+      <div><p class="eyebrow ink"><span></span> VITRINE AP05</p><h2 id="catalog-title">Imóveis à venda</h2></div>
+      <div class="results"><span id="result-count" role="status"></span><label for="sort" class="sr">Ordenar imóveis</label><select id="sort"><option value="">Destaques</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select></div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div class="catalog-foot"><button id="more" type="button" class="button outline" hidden>Ver mais imóveis</button><small>Seleção de anúncios da Ap05. Consulte a disponibilidade e os valores com a equipe.</small></div>
+    <noscript><p><a href="https://ap05imobiliaria.com.br/">Consulte o catálogo de imóveis no site da Ap05.</a></p></noscript>
+  </section>
+  <section class="experience" aria-labelledby="experience-title">
+    <div class="wrap experience-head" data-reveal>
+      <p class="eyebrow"><span></span> EXPLORE CARUARU</p>
+      <h2 id="experience-title">Cada bairro,<br><em>um jeito de viver.</em></h2>
+    </div>
+    <div class="wrap experience-layout">
+      <figure class="scene" aria-hidden="true">
+        <img src="assets/imovel-433-2.webp" alt="" loading="lazy" data-scene-image="universitario">
+        <img src="assets/imovel-421-2.webp" alt="" loading="lazy" data-scene-image="indianopolis">
+        <img src="assets/imovel-430-2.webp" alt="" loading="lazy" data-scene-image="nassau">
+        <div class="scene-shade"></div><div class="viewfinder"><i></i><i></i><i></i><i></i></div>
+        <figcaption>Terras Alpha <span>Universitário · Caruaru</span></figcaption>
+      </figure>
+      <div class="scene-chapters">
+        <article data-scene="universitario" data-property="Terras Alpha">
+          <img class="chapter-image" src="assets/imovel-433-2.webp" alt="Terras Alpha, no Universitário" loading="lazy">
+          <h3>Universitário</h3><p>Explore casas em condomínio e apartamentos no Universitário, entre as opções de compra e locação da Ap05.</p>
+          <a href="#imoveis" class="button glass" data-bairro="Universitário" data-mode="comprar">Ver imóveis no Universitário</a>
+        </article>
+        <article data-scene="indianopolis" data-property="La Ventana">
+          <img class="chapter-image" src="assets/imovel-421-2.webp" alt="Empreendimento La Ventana, em Indianópolis" loading="lazy">
+          <h3>Indianópolis</h3><p>Conheça os apartamentos da região, do lançamento La Ventana ao Viver Bem Indianópolis.</p>
+          <a href="#imoveis" class="button glass" data-bairro="Indianópolis" data-mode="comprar">Ver imóveis em Indianópolis</a>
+        </article>
+        <article data-scene="nassau" data-property="Apartamento · Ref. 430">
+          <img class="chapter-image" src="assets/imovel-430-2.webp" alt="Apartamento anunciado no Maurício de Nassau" loading="lazy">
+          <h3>Maurício de Nassau</h3><p>Explore opções de locação no mesmo bairro onde fica o escritório da Ap05.</p>
+          <a href="#imoveis" class="button glass" data-bairro="Maurício de Nassau" data-mode="alugar">Ver locações no bairro</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="sobre" class="about" aria-labelledby="about-title">
+    <div class="wrap about-grid" data-reveal>
+      <figure class="about-visual"><img src="assets/imovel-421-2.webp" alt="Arquitetura do empreendimento La Ventana, em Indianópolis" loading="lazy"><figcaption>La Ventana · Indianópolis</figcaption></figure>
+      <div class="about-copy"><p class="eyebrow"><span></span> SOBRE A AP05</p><h2 id="about-title">Da primeira busca<br>à chave na mão.</h2><p>A Ap05 é uma imobiliária de Caruaru especializada em compra, venda e locação. Nossa equipe acompanha cada etapa, da escolha do imóvel à negociação, com assessoria jurídica e operacional.</p><a class="button mint" href="https://wa.me/5581996571166?text=Ol%C3%A1%2C%20Ap05!%20Gostaria%20de%20conversar%20com%20um%20corretor." target="_blank" rel="noopener">Conversar com um corretor</a></div>
+    </div>
+  </section>
+  <section class="wrap reviews" aria-labelledby="reviews-title">
+    <div class="section-head"><div><p class="eyebrow ink"><span></span> AVALIAÇÕES</p><h2 id="reviews-title">O que dizem sobre a Ap05</h2></div><a class="rating" href="https://www.google.com/maps/search/?api=1&query=Ap05+Imobili%C3%A1ria+Caruaru" target="_blank" rel="noopener"><span class="stars" aria-label="5 estrelas">★★★★★</span><strong>5,0</strong><small>6 avaliações no Google</small></a></div>
+    <div class="review-grid" data-reveal>
+      <figure><blockquote>“Excelente imobiliária, prestam ótimos serviços, tanto para vendas, quanto para locação.”</blockquote><figcaption><a href="https://www.google.com/maps/contrib/108706793933083285224/reviews" target="_blank" rel="noopener">Jônatas Ricardo</a></figcaption></figure>
+      <figure><blockquote>“Excelente atendimento.”</blockquote><figcaption><a href="https://www.google.com/maps/contrib/100462054418970528675/reviews" target="_blank" rel="noopener">Thamires Limeira</a></figcaption></figure>
+      <figure><blockquote>“Excelente localização!”</blockquote><figcaption><a href="https://www.google.com/maps/contrib/118349361407474993671/reviews" target="_blank" rel="noopener">Breno Augusto</a></figcaption></figure>
+    </div>
+  </section>
+  <section id="contato" class="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid" data-reveal><div><p class="eyebrow ink"><span></span> CONTATO</p><h2 id="contact-title">Vamos falar<br>do seu próximo imóvel?</h2><a class="button dark" href="https://wa.me/5581996571166?text=Ol%C3%A1%2C%20Ap05!%20Gostaria%20de%20ajuda%20para%20encontrar%20um%20im%C3%B3vel%20em%20Caruaru." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+    <address><strong>Boulevard Empresarial</strong><p>Av. Agamenon Magalhães, 1053<br>Maurício de Nassau · Caruaru, PE<br>55014-000</p><a href="https://www.google.com/maps/dir/?api=1&destination=Ap05+Imobili%C3%A1ria%2C+Avenida+Agamenon+Magalh%C3%A3es+1053%2C+Caruaru" target="_blank" rel="noopener">Como chegar</a><a href="tel:+5581996571166">(81) 99657-1166</a></address></div>
+  </section>
+</main>
+<footer><div class="wrap foot"><a class="brand" href="#" aria-label="Ap05 Imobiliária, início"><img src="assets/logo.png" alt="" width="46" height="46"><span><strong>Ap05</strong><small>IMOBILIÁRIA</small></span></a><div class="legal">CRECI-PE 18008-J · CNPJ 44.300.042/0001-13<br>Prévia demonstrativa desenvolvida pela UXDriven.</div><a href="https://www.instagram.com/ap05imob/" target="_blank" rel="noopener">Instagram @ap05imob</a></div></footer>
+<dialog id="property-dialog" aria-labelledby="property-title"><div class="dialog-panel"><form method="dialog"><button class="close" aria-label="Fechar detalhes">×</button></form><div class="gallery-frame"><img id="property-image" alt=""><div id="gallery-controls"><button id="previous-image" class="photo-nav" type="button" aria-label="Foto anterior">‹</button><span id="photo-count" aria-live="polite"></span><button id="next-image" class="photo-nav" type="button" aria-label="Próxima foto">›</button></div></div><div class="dialog-copy"><p id="property-reference" class="eyebrow ink"></p><h2 id="property-title"></h2><p id="property-location"></p><strong id="property-price"></strong><p id="property-features"></p><div class="dialog-actions"><a id="property-contact" class="button dark" target="_blank" rel="noopener">Consultar no WhatsApp</a><a id="property-original" class="button outline" target="_blank" rel="noopener">Ver anúncio original</a></div></div></div></dialog>
+</body>
 </html>
