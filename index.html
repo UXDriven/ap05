@@ -9,7 +9,7 @@
 <title>Ap05 Imobiliária | Imóveis em Caruaru</title>
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script src="neighborhood-map.js" defer></script>
+<script src="catalog.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script src="neighborhood-map.js" defer></script><script src="contact.js" defer></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -100,8 +100,54 @@
     </div>
   </section>
   <section id="contato" class="contact" aria-labelledby="contact-title">
-    <div class="wrap contact-grid" data-reveal><div><p class="eyebrow ink"><span></span> CONTATO</p><h2 id="contact-title">Vamos falar<br>do seu próximo imóvel?</h2><a class="button dark" href="https://wa.me/5581996571166?text=Ol%C3%A1%2C%20Ap05!%20Gostaria%20de%20ajuda%20para%20encontrar%20um%20im%C3%B3vel%20em%20Caruaru." target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-    <address><strong>Boulevard Empresarial</strong><p>Av. Agamenon Magalhães, 1053<br>Maurício de Nassau · Caruaru, PE<br>55014-000</p><a href="https://www.google.com/maps/dir/?api=1&destination=Ap05+Imobili%C3%A1ria%2C+Avenida+Agamenon+Magalh%C3%A3es+1053%2C+Caruaru" target="_blank" rel="noopener">Como chegar</a><a href="tel:+5581996571166">(81) 99657-1166</a></address></div>
+    <div class="wrap contact-grid">
+      <div class="contact-intro">
+        <p class="eyebrow ink"><span></span> CONTATO</p>
+        <h2 id="contact-title">Vamos falar<br>do seu próximo imóvel?</h2>
+        <address><strong>Boulevard Empresarial</strong><p>Av. Agamenon Magalhães, 1053<br>Maurício de Nassau · Caruaru, PE<br>55014-000</p><a href="https://www.google.com/maps/dir/?api=1&destination=Ap05+Imobili%C3%A1ria%2C+Avenida+Agamenon+Magalh%C3%A3es+1053%2C+Caruaru" target="_blank" rel="noopener">Como chegar</a><a href="tel:+5581996571166">(81) 99657-1166</a></address>
+      </div>
+      <div class="contact-card" hidden>
+        <div class="contact-tabs" role="tablist" aria-label="Como a Ap05 pode ajudar?">
+          <button type="button" id="contact-search-tab" role="tab" aria-selected="true" aria-controls="contact-search-panel">Procuro um imóvel</button>
+          <button type="button" id="contact-owner-tab" role="tab" aria-selected="false" aria-controls="contact-owner-panel" tabindex="-1">Quero alugar/vender meu imóvel</button>
+        </div>
+        <p class="contact-instructions">Conte o que você precisa. O resumo vai pronto para revisar e enviar pelo WhatsApp.</p>
+        <div id="contact-search-panel" role="tabpanel" aria-labelledby="contact-search-tab">
+          <form class="contact-form" data-intent="search">
+            <div class="contact-fields">
+              <label class="field">Seu nome<input name="nome" autocomplete="name" maxlength="80" required></label>
+              <label class="field">Finalidade<select name="finalidade" required><option value="">Selecione</option><option value="Comprar">Comprar</option><option value="Alugar">Alugar</option></select></label>
+              <label class="field">Tipo de imóvel<select name="tipo" required><option value="">Selecione</option><option value="Apartamento">Apartamento</option><option value="Casa">Casa</option><option value="Terreno">Terreno</option><option value="Imóvel comercial">Imóvel comercial</option><option value="Outro">Outro</option></select></label>
+              <label class="field">Bairro<select name="bairro" required><option value="">Selecione</option><option value="Universitário">Universitário</option><option value="Indianópolis">Indianópolis</option><option value="Maurício de Nassau">Maurício de Nassau</option><option value="Cidade Alta">Cidade Alta</option><option value="Luiz Gonzaga">Luiz Gonzaga</option><option value="Centro">Centro</option><option value="outro">Outro bairro ou cidade</option><option value="indiferente">Ainda não decidi</option></select></label>
+              <label class="field contact-full" data-other-neighborhood hidden>Qual bairro ou cidade?<input name="outro-bairro" maxlength="100" disabled></label>
+              <label class="field" data-bedrooms hidden>Quartos<select name="quartos"><option value="">Selecione</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4 ou mais">4 ou mais</option><option value="Sem preferência">Sem preferência</option></select></label>
+              <label class="field">Faixa de orçamento<select name="orcamento" required><option value="">Selecione</option></select></label>
+            </div>
+            <label class="field contact-notes">Observações (opcional)<textarea name="observacoes" rows="2" maxlength="350"></textarea></label>
+            <button class="button dark" type="submit">Abrir conversa no WhatsApp</button>
+          </form>
+        </div>
+        <div id="contact-owner-panel" role="tabpanel" aria-labelledby="contact-owner-tab" hidden>
+          <form class="contact-form" data-intent="owner">
+            <div class="contact-fields">
+              <label class="field">Seu nome<input name="nome" autocomplete="name" maxlength="80" required></label>
+              <label class="field">Finalidade<select name="finalidade" required><option value="">Selecione</option><option value="Alugar">Alugar</option><option value="Vender">Vender</option><option value="Alugar ou vender">Aceito alugar ou vender</option></select></label>
+              <label class="field">Tipo de imóvel<select name="tipo" required><option value="">Selecione</option><option value="Apartamento">Apartamento</option><option value="Casa">Casa</option><option value="Terreno">Terreno</option><option value="Imóvel comercial">Imóvel comercial</option><option value="Outro">Outro</option></select></label>
+              <label class="field">Bairro<select name="bairro" required><option value="">Selecione</option><option value="Universitário">Universitário</option><option value="Indianópolis">Indianópolis</option><option value="Maurício de Nassau">Maurício de Nassau</option><option value="Cidade Alta">Cidade Alta</option><option value="Luiz Gonzaga">Luiz Gonzaga</option><option value="Centro">Centro</option><option value="outro">Outro bairro ou cidade</option></select></label>
+              <label class="field contact-full" data-other-neighborhood hidden>Qual bairro ou cidade?<input name="outro-bairro" maxlength="100" disabled></label>
+              <label class="field" data-bedrooms hidden>Quartos<select name="quartos"><option value="">Selecione</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4 ou mais">4 ou mais</option></select></label>
+              <label class="field">Área em m² (opcional)<input name="area" type="number" min="1" max="1000000" step="any" inputmode="decimal"></label>
+              <label class="field">Situação do imóvel<select name="situacao" required><option value="">Selecione</option><option value="Desocupado">Desocupado</option><option value="Ocupado">Ocupado</option><option value="Em construção">Em construção</option><option value="A confirmar">A confirmar</option></select></label>
+              <label class="field" data-sale-price hidden>Valor de venda em R$ (opcional)<input name="venda" type="number" min="1" max="1000000000" step="any" inputmode="decimal" disabled></label>
+              <label class="field" data-rent-price hidden>Aluguel mensal em R$ (opcional)<input name="aluguel" type="number" min="1" max="1000000000" step="any" inputmode="decimal" disabled></label>
+            </div>
+            <label class="field contact-notes">Observações (opcional)<textarea name="observacoes" rows="2" maxlength="350"></textarea></label>
+            <button class="button dark" type="submit">Abrir conversa no WhatsApp</button>
+          </form>
+        </div>
+      </div>
+      <noscript><a class="button dark" href="https://wa.me/5581996571166">Conversar pelo WhatsApp</a></noscript>
+    </div>
   </section>
 </main>
 <footer><div class="wrap foot"><a class="brand" href="#" aria-label="Ap05 Imobiliária, início"><img src="assets/logo.png" alt="" width="46" height="46"><span><strong>Ap05</strong><small>IMOBILIÁRIA</small></span></a><div class="legal">CRECI-PE 18008-J · CNPJ 44.300.042/0001-13<br>Prévia demonstrativa desenvolvida pela UXDriven.</div><a href="https://www.instagram.com/ap05imob/" target="_blank" rel="noopener">Instagram @ap05imob</a></div></footer>
