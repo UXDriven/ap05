@@ -1,10 +1,8 @@
 (() => {
-  const controls = document.querySelector('.tour-controls');
-  const toggle = document.querySelector('#tour-map-toggle');
-  const status = document.querySelector('#tour-map-status');
   const host = document.querySelector('#tour-map');
   const frame = host.closest('.scene');
-  const layout = host.closest('.experience-layout');
+  const experience = host.closest('.experience');
+  const layout = experience.querySelector('.experience-layout');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const cameras = {
     universitario: {center: {lat: -8.26787, lng: -35.96673, altitude: 550}, heading: 18, range: 1250, tilt: 55},
@@ -16,8 +14,9 @@
   let readinessTimer;
   let mapsLibrary;
   let revision = 0;
+  let nearSection = false;
 
-  function reset(message = '') {
+  function reset() {
     session?.abort();
     session = undefined;
     clearTimeout(readinessTimer);
@@ -25,13 +24,6 @@
     map = undefined;
     host.replaceChildren();
     frame.classList.remove('map-loading', 'map-active');
-    toggle.disabled = false;
-    toggle.setAttribute('aria-pressed', 'false');
-    status.textContent = message;
-  }
-
-  function fallback() {
-    reset('Mapa indisponível. O tour continua com fotos.');
   }
 
   async function loadMaps(signal) {
@@ -77,18 +69,16 @@
       if (map !== currentMap || flight !== revision) return;
       await currentMap.flyCameraTo({endCamera: cameras[name], durationMillis: 2200});
     } catch {
-      if (map === currentMap && flight === revision) fallback();
+      if (map === currentMap && flight === revision) reset();
     }
   }
 
   async function enable() {
     const attempt = new AbortController();
     session = attempt;
-    toggle.disabled = true;
-    status.textContent = 'Carregando o mapa 3D…';
     frame.classList.add('map-loading');
-    readinessTimer = setTimeout(fallback, 16000);
-    window.gm_authFailure = () => { if (session) fallback(); };
+    readinessTimer = setTimeout(reset, 24000);
+    window.gm_authFailure = () => { if (session) reset(); };
     try {
       const {Map3DElement} = await loadMaps(attempt.signal);
       if (attempt.signal.aborted) return;
@@ -101,30 +91,38 @@
         description: 'Vista aérea dos bairros de Caruaru'
       });
       map = currentMap;
-      map.addEventListener('gmp-error', () => { if (map === currentMap) fallback(); });
+      map.addEventListener('gmp-error', () => { if (map === currentMap) reset(); });
       map.addEventListener('gmp-steadychange', event => {
         if (map !== currentMap || !event.isSteady || frame.classList.contains('map-active')) return;
         clearTimeout(readinessTimer);
         frame.classList.remove('map-loading');
         frame.classList.add('map-active');
-        toggle.disabled = false;
-        toggle.setAttribute('aria-pressed', 'true');
-        status.textContent = 'Role para voar entre os bairros.';
         const now = layout.dataset.current;
         if (now && now !== startingPoint) void flyTo(now);
       });
 
       host.append(map);
     } catch {
-      if (session === attempt) fallback();
+      if (session === attempt) reset();
     }
   }
 
   layout.addEventListener('ap05:chapterchange', event => { void flyTo(event.detail); });
-  reducedMotion.addEventListener('change', event => { if (event.matches && session) reset(); });
-  toggle.addEventListener('click', () => {
-    if (session) reset();
-    else void enable();
+  reducedMotion.addEventListener('change', event => {
+    if (event.matches && session) reset();
+    if (!event.matches && nearSection) void enable();
   });
-  controls.hidden = false;
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearSection = true;
+      observer.disconnect();
+      if (!reducedMotion.matches) void enable();
+    }, {rootMargin: '240px 0px'});
+    observer.observe(experience);
+  } else {
+    nearSection = true;
+    if (!reducedMotion.matches) void enable();
+  }
 })();

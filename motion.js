@@ -1,6 +1,6 @@
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const scene = document.querySelector('.scene');
-const experienceLayout = scene.parentElement;
+const experienceLayout = document.querySelector('.experience-layout');
 const mobileTour = matchMedia('(max-width: 710px)');
 const chapters = [...document.querySelectorAll('[data-scene]')];
 const sceneImages = [...scene.querySelectorAll('[data-scene-image]')];
@@ -25,7 +25,7 @@ function updateMotion() {
   frame = 0;
   const heroRect = hero.getBoundingClientRect();
   const useMobileTour = mobileTour.matches && !motionPreference.matches;
-  const guide = useMobileTour ? scene.offsetHeight + 90 : innerHeight * .54;
+  const guide = useMobileTour ? innerHeight * .58 : innerHeight * .54;
   let nearest = chapters[0];
   let distance = Infinity;
   for (const chapter of chapters) {
