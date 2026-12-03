@@ -4,10 +4,12 @@
   const experience = host.closest('.experience');
   const layout = experience.querySelector('.experience-layout');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // A shared orientation keeps the horizon level and the map north-up during the tour.
+  const orientation = {heading: 0, roll: 0, tilt: 68};
   const cameras = {
-    universitario: {center: {lat: -8.26787, lng: -35.96673, altitude: 550}, heading: 18, range: 1250, tilt: 55},
-    indianopolis: {center: {lat: -8.28908, lng: -35.94870, altitude: 535}, heading: 318, range: 1350, tilt: 57},
-    nassau: {center: {lat: -8.27318, lng: -35.96815, altitude: 550}, heading: 345, range: 1100, tilt: 55}
+    universitario: {...orientation, center: {lat: -8.26787, lng: -35.96673, altitude: 550}, range: 1100},
+    indianopolis: {...orientation, center: {lat: -8.28908, lng: -35.94870, altitude: 535}, range: 950},
+    nassau: {...orientation, center: {lat: -8.27318, lng: -35.96815, altitude: 550}, range: 1000}
   };
   let session;
   let map;
