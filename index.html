@@ -9,7 +9,7 @@
 <title>Ap05 Imobiliária | Imóveis em Caruaru</title>
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="stylesheet" href="style.css">
-<script src="catalog.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script>
+<script src="catalog.js" defer></script><script src="app.js" defer></script><script src="motion.js" defer></script><script src="neighborhood-map.js" defer></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -55,6 +55,10 @@
     <div class="wrap experience-head" data-reveal>
       <p class="eyebrow"><span></span> EXPLORE CARUARU</p>
       <h2 id="experience-title">Cada bairro,<br><em>um jeito de viver.</em></h2>
+      <div class="tour-controls" hidden>
+        <button class="button glass" type="button" id="tour-map-toggle" aria-controls="tour-map" aria-pressed="false">Ativar voo 3D</button>
+        <span id="tour-map-status" role="status"></span>
+      </div>
     </div>
     <div class="wrap experience-layout">
       <figure class="scene" aria-hidden="true">
@@ -63,6 +67,7 @@
         <img src="assets/imovel-430-2.webp" alt="" loading="lazy" data-scene-image="nassau">
         <div class="scene-shade"></div><div class="viewfinder"><i></i><i></i><i></i><i></i></div>
         <div class="scene-steps"><span></span><span></span><span></span></div>
+        <div class="tour-map" id="tour-map"></div>
         <figcaption>Terras Alpha <span>Universitário · Caruaru</span></figcaption>
       </figure>
       <div class="scene-chapters">

@@ -18,6 +18,7 @@ function selectScene(chapter) {
   const location = document.createElement('span');
   location.textContent = chapter.querySelector('h3').textContent + ' · Caruaru';
   caption.replaceChildren(chapter.dataset.property, location);
+  experienceLayout.dispatchEvent(new CustomEvent('ap05:chapterchange', {detail: chapter.dataset.scene}));
 }
 
 function updateMotion() {
