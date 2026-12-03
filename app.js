@@ -1,3 +1,29 @@
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('#main-nav');
+const mobileHeader = matchMedia('(max-width: 710px)');
+
+function setMenu(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+}
+
+menuToggle.addEventListener('click', () => {
+  setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+mainNav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
+});
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target) && !mainNav.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  menuToggle.focus();
+});
+mobileHeader.addEventListener('change', () => setMenu(false));
+mainNav.parentElement.dataset.menuReady = '';
+
 const filters = document.querySelector('#filters');
 const type = filters.elements.type;
 const neighborhood = filters.elements.neighborhood;
